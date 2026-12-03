@@ -2,38 +2,39 @@
 
 <!--
   Guia (PT) do kit "Filme por receita" (filme-blender-claude). Versões: en/ e es/ (outra etapa).
-  Base: CSS, nav e JS copiados da referência viva inematds/espera-sem-voce (padrão de guia v2).
+  Base: CSS, nav e JS copiados da referência viva linnoff88-dev/espera-sem-voce (padrão de guia v2).
   Números: só prova/medida.json (28/11/2026). Limites: LIMITES.md.
 -->
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Filme por receita — o Claude Code monta o seu filme 3D no Blender, sem gerador de vídeo</title>
-<meta content="Kit grátis do INEMA. Você descreve o filme e o Claude Code monta um comercial 3D inteiro no Blender, o programa de 3D grátis, só escrevendo código. 3 filmes prontos, 14 estilos 3D e um guia de personagens." name="description"/>
+<meta content="Kit grátis do ARCKHÉ AI. Você descreve o filme e o Claude Code monta um comercial 3D inteiro no Blender, o programa de 3D grátis, só escrevendo código. 3 filmes prontos, 14 estilos 3D e um guia de personagens." name="description"/>
 <meta content="Filme por receita — o Claude monta o seu filme 3D no Blender" property="og:title"/>
-<meta content="Você descreve o filme. O Claude monta no Blender. Sem gerador de vídeo. Kit grátis no inema.club, direto na internet." property="og:description"/>
-<meta content="https://inematds.github.io/filme-blender-claude/guia/assets/banner.jpg" property="og:image"/>
+<meta content="Você descreve o filme. O Claude monta no Blender. Sem gerador de vídeo. Kit grátis no https://linnoff88-dev.github.io/arckhe-filme-blender-claude, direto na internet." property="og:description"/>
+<meta content="https://linnoff88-dev.github.io/arckhe-filme-blender-claude/../capa/capa.png" property="og:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
-    --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a; --dash:#4b4b5a;
+    --txt:#e8e6e0; --mut:#9a97a8;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#1a1a2e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -43,7 +44,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -55,7 +56,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -64,11 +65,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -161,7 +162,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -198,7 +199,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -280,19 +281,19 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .hero figure.ilus{position:relative}
   .selo-ilus{position:absolute;left:10px;top:10px;z-index:2;background:rgba(12,12,16,.78);color:#fff;font:600 .72rem/1 Inter,sans-serif;padding:6px 9px;border-radius:999px;letter-spacing:.02em}
   .hero .f2 .selo-ilus{top:auto;bottom:10px;left:auto;right:10px}
-  .selo-ilus.real{top:auto;bottom:10px;background:var(--amb);color:#0c0c10}
+  .selo-ilus.real{top:auto;bottom:10px;background:var(--amb);color:#0a0a14}
   .hero .f1 video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
   details.pedido-filme{margin-top:12px}details.pedido-filme summary{cursor:pointer;color:var(--amb);font-weight:600}
   details.pedido-filme pre{max-height:320px;overflow:auto;white-space:pre-wrap}
@@ -444,13 +445,13 @@
   }
   @media (prefers-reduced-motion:reduce){ .film img{transform:none} }
 </style>
-<link href="https://inematds.github.io/filme-blender-claude/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/filme-blender-claude/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/filme-blender-claude/guia/es/" hreflang="es" rel="alternate"/></head>
+<link href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/es/" hreflang="es" rel="alternate"/></head>
 <body>
 <div class="topo"><div class="wrap">
 <span class="marca">
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <span aria-hidden="true" class="sep">-</span>
-<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+<a class="pro" href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude" rel="noopener" target="_blank">PRO</a>
 </span>
 <nav aria-label="Seções" class="menu">
 <a href="#jeitos">3 filmes</a><a href="#estilos">Estilos</a><a href="#personagens">Personagens</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
@@ -461,7 +462,7 @@
 <a href="en/" hreflang="en">EN</a>
 <a href="es/" hreflang="es">ES</a>
 </span>
-<a aria-label="Ver o kit no GitHub" class="ico" href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank" title="GitHub">
+<a aria-label="Ver o kit no GitHub" class="ico" href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude" rel="noopener" target="_blank" title="GitHub">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
 <button aria-label="Trocar tema claro ou escuro" class="ico" data-tema="" title="Tema" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
@@ -476,7 +477,7 @@
 </h1>
 <p class="lead">Pare de pagar produtora ou gerador de vídeo para ter um comercial 3D. Você cola um pedido e aprova; o Claude Code monta o filme no Blender, o programa de 3D grátis, só escrevendo código. Isso é o filme por receita: 3 filmes prontos, 14 estilos 3D e personagens.</p>
 </div>
-<figure class="f2 ilus"><span class="selo-ilus">Ilustração</span><img alt="Filme por receita: o Claude monta o seu filme 3D no Blender" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<figure class="f2 ilus"><span class="selo-ilus">Ilustração</span><img alt="Filme por receita: o Claude monta o seu filme 3D no Blender" height="788" src="../capa/capa.png" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar" id="topoCopiar">Copiar o pedido e começar
@@ -529,7 +530,7 @@
 </div></section>
 <!-- ========== COMO FUNCIONA: 5 passos ========== -->
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Filme por receita: do pedido ao filme 3D, passo a passo" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Filme por receita: do pedido ao filme 3D, passo a passo" height="788" loading="lazy" src="assets/../capa/capa.png" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Como funciona</p>
 <h2>Como o filme sai, em 5 passos</h2>
@@ -642,7 +643,7 @@ Pergunte antes de instalar, baixar ou gastar qualquer coisa.</pre></div></detail
 <div class="jl-txt">
 <p class="num">Filme 3</p>
 <h3>O Salto</h3>
-<p class="bom">O mais cinematográfico: narrado, com cara de filmagem real.</p>
+<p class="bom">O mais carckhetográfico: narrado, com cara de filmagem real.</p>
 <p>Você traz a história, uma era por tomada (do trem à inteligência ao seu lado), e a frase final. O Claude escreve a narração e, antes de construir, monta um rascunho com clipes gratuitos e voz-guia, só para você aprovar.</p>
 <p class="analogia"><b>Como no dia a dia:</b> o diretor que rascunha o filme antes de filmar, para não gastar horas numa tomada que vai ser cortada.</p>
 <p class="preenche">Você preenche</p>
@@ -703,59 +704,59 @@ desenhar. Pergunte antes de instalar, baixar ou gastar qualquer coisa.</pre></di
 <div class="atlas" id="atlas">
 <article class="est" data-fam="1"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-02.jpg" aria-label="Clipe do estilo: Café da manhã feito de cartões de papel num livro pop-up aberto"><source src="assets/clipes/estilo-02.mp4" type="video/mp4"></video><figcaption><b>Pop-up de papel</b><span>Família 1</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>história, receita, passo a passo.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/02-popup.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/02-popup.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>livro aberto, cartões recortados em pé, em camadas.</dd><dt>Material</dt><dd>papel fosco, 3–4 cores chapadas.</dd><dt>Luz</dt><dd>abajur quente; a sombra entre camadas dá a profundidade.</dd><dt>Câmera</dt><dd>de cima a 45°, entrando devagar.</dd><dt>Movimento</dt><dd>peças se levantam com mola.</dd></dl></details></div></article>
 <article class="est" data-fam="1"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-07.jpg" aria-label="Clipe do estilo: Letreiro de néon de um prisma separando a luz em arco-íris numa parede de tijolo"><source src="assets/clipes/estilo-07.mp4" type="video/mp4"></video><figcaption><b>Néon na parede</b><span>Família 1</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>abertura, frase de impacto, conceito em uma palavra.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/07-neon.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/07-neon.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>tubos de vidro formando ícones e frases.</dd><dt>Material</dt><dd>brilho colorido; tijolo escuro, chão molhado.</dd><dt>Luz</dt><dd>só os próprios tubos.</dd><dt>Câmera</dt><dd>frontal, deslizando de lado.</dd><dt>Movimento</dt><dd>acende por partes, piscando.</dd></dl></details></div></article>
 <article class="est" data-fam="2"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-09.jpg" aria-label="Clipe do estilo: Pista de bolinhas de vidro em trilhos de madeira, como comercial de produto"><source src="assets/clipes/estilo-09.mp4" type="video/mp4"></video><figcaption><b>Pista de bolinhas</b><span>Família 2</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>fluxo, funil, "como funciona por dentro".</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/09-marble.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/09-marble.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>trilhos e portinholas; cada bolinha é um pedido.</dd><dt>Material</dt><dd>madeira envernizada, latão, vidro.</dd><dt>Luz</dt><dd>de comercial: recorte forte atrás.</dd><dt>Câmera</dt><dd>acompanha a bolinha.</dd><dt>Movimento</dt><dd>física de verdade.</dd></dl></details></div></article>
 <article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-03.jpg" aria-label="Clipe do estilo: Pilhas de moedas de massinha crescendo numa mesa, como stop-motion"><source src="assets/clipes/estilo-03.mp4" type="video/mp4"></video><figcaption><b>Massinha</b><span>Família 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>dinheiro, crescimento, assunto que assusta.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/03-massinha.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/03-massinha.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>gordinho, um pouco torto.</dd><dt>Material</dt><dd>massinha com marcas de dedo.</dd><dt>Luz</dt><dd>uma luz suave e um rebatedor.</dd><dt>Câmera</dt><dd>fixa, como em stop-motion.</dd><dt>Movimento</dt><dd>12 quadros por segundo.</dd></dl></details></div></article>
 <article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-12.jpg" aria-label="Clipe do estilo: Frascos de vidro com líquidos vermelho e dourado numa mesa de pedra escura"><source src="assets/clipes/estilo-12.mp4" type="video/mp4"></video><figcaption><b>Vidro e luz</b><span>Família 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>proporção, mistura, receita ("quanto de cada").</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/12-vidro.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/12-vidro.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>frascos e tubos com líquidos.</dd><dt>Material</dt><dd>vidro que desvia a luz; pedra escura.</dd><dt>Luz</dt><dd>fundo que brilha atrás do vidro.</dd></dl></details></div></article>
 <article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-14.jpg" aria-label="Clipe do estilo: Horta feita de cubinhos sobre uma base escura"><source src="assets/clipes/estilo-14.mp4" type="video/mp4"></video><figcaption><b>Voxel</b><span>Família 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>construção aos poucos, jogo, crescimento.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/14-voxel.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/14-voxel.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>cubinhos, cada um num tom um pouco diferente.</dd></dl></details></div></article>
 <article class="est" data-fam="4"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-08.jpg" aria-label="Clipe do estilo: Caneta com todas as peças separadas no ar, numeradas, sobre fundo claro"><source src="assets/clipes/estilo-08.mp4" type="video/mp4"></video><figcaption><b>Vista explodida</b><span>Família 4</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>"o que tem dentro", recursos de um produto.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/08-explodida.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/08-explodida.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>o produto se abre; cada peça para no ar.</dd><dt>Material</dt><dd>o real; fundo claro sem emenda.</dd><dt>Extra</dt><dd>círculo numerado e linha até o nome.</dd></dl></details></div></article>
 <article class="est" data-fam="5"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-05.jpg" aria-label="Clipe do estilo: Mesa de trabalho desenhada em linhas brancas sobre papel azul de planta"><source src="assets/clipes/estilo-05.mp4" type="video/mp4"></video><figcaption><b>Planta azul</b><span>Família 5</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>postura, medidas, projeto, "do jeito certo".</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/05-blueprint.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/05-blueprint.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>linhas brancas, tracejado, grade e carimbo.</dd><dt>Material</dt><dd>papel azul com vincos.</dd><dt>Movimento</dt><dd>as linhas se desenham e viram volume.</dd></dl></details></div></article>
 <article class="est" data-fam="5"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-13.jpg" aria-label="Clipe do estilo: Maquete branca de casa com um sol laranja jogando raios no telhado"><source src="assets/clipes/estilo-13.mp4" type="video/mp4"></video><figcaption><b>Maquete branca</b><span>Família 5</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>energia, arquitetura, o caminho de alguma coisa.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/13-maquete.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/13-maquete.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>papel cartão e espuma brancos.</dd><dt>Cor</dt><dd>uma só, para o que você explica.</dd></dl></details></div></article>
 <article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-04.jpg" aria-label="Clipe do estilo: Bairro em miniatura sobre um bloco de terra flutuante, com uma van na estrada"><source src="assets/clipes/estilo-04.mp4" type="video/mp4"></video><figcaption><b>Diorama minúsculo</b><span>Família 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>jornada do cliente, entrega, etapas num mapa.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/04-diorama.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/04-diorama.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>um mundo sobre um bloco flutuante.</dd><dt>Material</dt><dd>tinta fosca, poucas cores.</dd><dt>Câmera</dt><dd>de cima, foco raso, seguindo um veículo.</dd></dl></details></div></article>
 <article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-06.jpg" aria-label="Clipe do estilo: Teatro de brinquedo com cortina de veludo e um avião de papelão sobre dunas"><source src="assets/clipes/estilo-06.mp4" type="video/mp4"></video><figcaption><b>Palco de papel</b><span>Família 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>história de época, biografia, "era uma vez".</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/06-palco.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/06-palco.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>teatro de brinquedo com recortes em camadas.</dd><dt>Luz</dt><dd>um holofote; o resto escuro.</dd><dt>Extra</dt><dd>um cavalete segura a legenda.</dd></dl></details></div></article>
 <article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-11.jpg" aria-label="Clipe do estilo: Placa de circuito vista como cidade à noite, com trilhas douradas como ruas"><source src="assets/clipes/estilo-11.mp4" type="video/mp4"></video><figcaption><b>Cidade de circuito</b><span>Família 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>como a informação viaja, processador, rede.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/11-circuito.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/11-circuito.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>chips são prédios, trilhas são ruas.</dd><dt>Movimento</dt><dd>pulsos de luz nas trilhas; câmera de drone baixa.</dd></dl></details></div></article>
 <article class="est" data-fam="7"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-01.jpg" aria-label="Clipe do estilo: Montanha, lago e pinheiros de facetas planas, cada triângulo de um tom"><source src="assets/clipes/estilo-01.mp4" type="video/mp4"></video><figcaption><b>Low-poly</b><span>Família 7</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>natureza, ciclos, geografia.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/01-lowpoly.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/01-lowpoly.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>facetas planas, cada triângulo de um tom.</dd><dt>Paleta</dt><dd>areia, coral, verde-água.</dd></dl></details></div></article>
 <article class="est" data-fam="7"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="assets/clipes/estilo-10.jpg" aria-label="Clipe do estilo: Moinho de vento num campo de trigo ao pôr do sol, em pinceladas grossas"><source src="assets/clipes/estilo-10.mp4" type="video/mp4"></video><figcaption><b>Pintura a óleo</b><span>Família 7</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Bom para</span>história, paisagem, tom poético.</p>
-<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/10-pintura.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
+<p class="codigo"><a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/blob/main/clipes/estilos/10-pintura.js" rel="noopener" target="_blank">Ver o código do clipe</a></p>
 <details><summary>Ver a receita</summary><dl><dt>Como</dt><dd>a cena 3D passa por um filtro de pinceladas grossas.</dd></dl></details></div></article>
 </div>
 <p class="nota">São 14 estilos com clipe; o atlas do kit traz mais dois só com a receita escrita: a linha de produção e a tela no objeto (a do Filme 1).</p>
@@ -896,14 +897,14 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <button class="btn" data-copiar="pedidoTxt" id="copiar" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
 <div class="bloco"><h3>Quer só ver, sem instalar?</h3><p class="mut">A prova: o robozinho de 4 segundos que o Claude fez no Blender só com código.</p>
 <video aria-label="Robozinho de brinquedo animado, feito só com código no Blender" class="prova-video" controls="" height="720" loop="" muted="" playsinline="" preload="metadata" width="1280"><source src="assets/robo-prova.mp4" type="video/mp4"/></video></div>
-<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O Blender é grátis em <a href="https://www.blender.org/download/" rel="noopener" target="_blank">blender.org</a>. O kit é uma pasta com pedidos e receitas. <a href="https://github.com/inematds/filme-blender-claude/archive/refs/heads/main.zip">Baixe o ZIP do kit</a> ou veja o <a href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank">repositório</a>.</p></div>
-<div class="bloco"><h3>É técnico?</h3><p class="mut">O que instalar, os arquivos do kit e o teste rápido estão na <a href="https://github.com/inematds/filme-blender-claude#instalação-técnica" rel="noopener" target="_blank">instalação técnica do README</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O Blender é grátis em <a href="https://www.blender.org/download/" rel="noopener" target="_blank">blender.org</a>. O kit é uma pasta com pedidos e receitas. <a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude/archive/refs/heads/main.zip">Baixe o ZIP do kit</a> ou veja o <a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude" rel="noopener" target="_blank">repositório</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">O que instalar, os arquivos do kit e o teste rápido estão na <a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude#instalação-técnica" rel="noopener" target="_blank">instalação técnica do README</a>.</p></div>
 </div>
 </div></div></section>
 <!-- ========== VÍDEOS ========== -->
@@ -944,15 +945,15 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
 <h2>Qual estilo você quer ver virar filme primeiro?</h2>
-<p>Venha contar e ver outros kits grátis no <a href="https://inema.club" rel="noopener" target="_blank">inema.club</a>, direto na internet.</p>
+<p>Venha contar e ver outros kits grátis no <a href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude" rel="noopener" target="_blank">https://linnoff88-dev.github.io/arckhe-filme-blender-claude</a>, direto na internet.</p>
 <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
 <nav aria-label="Rodapé">
-<span>Filme por receita · kit do INEMA</span>
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
-<a href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank">GitHub</a>
+<span>Filme por receita · kit do ARCKHÉ AI</span>
+<a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-filme-blender-claude" rel="noopener" target="_blank">ARCKHÉ AI</a>
+<a href="https://github.com/linnoff88-dev/arckhe-filme-blender-claude" rel="noopener" target="_blank">GitHub</a>
 </nav>
 <button class="tema" data-tema="" id="tema" type="button">Tema claro</button>
 </div></footer>

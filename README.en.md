@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Filme 3D no Blender](guia/assets/banner.jpg)](https://inematds.github.io/filme-blender-claude/guia/en/)
+[![Filme 3D no Blender](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/en/)
 
 ## What it is
 
@@ -13,12 +13,12 @@ In this free kit, Claude Code writes the code and Blender turns it into a film. 
 - **an atlas of 14 3D styles** in 7 families, each with its own recipe and a clip made with code;
 - **a character guide**: 6 decisions and 5 recipes.
 
-You decide and approve; Claude is the one operating Blender. Full guide: https://inematds.github.io/filme-blender-claude/guia/en/
+You decide and approve; Claude is the one operating Blender. Full guide: https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/en/
 
 ## To get started: paste this request into Claude Code
 
 ```text
-Read the repository https://github.com/inematds/filme-blender-claude (the README, the prompts for the 3 films, the style atlas and the character guide). Check whether Blender is installed on this computer and tell me the version. Then ask me which of the 3 films (A Garra, A Equipe da Madrugada or O Salto) or which style from the atlas I want, and what my brand or my subject is. Before animating, show me a still test frame and the shot list, and wait for my OK. Ask for my logo file instead of drawing it. Do not install or download anything without my approval.
+Read the repository https://github.com/linnoff88-dev/arckhe-filme-blender-claude (the README, the prompts for the 3 films, the style atlas and the character guide). Check whether Blender is installed on this computer and tell me the version. Then ask me which of the 3 films (A Garra, A Equipe da Madrugada or O Salto) or which style from the atlas I want, and what my brand or my subject is. Before animating, show me a still test frame and the shot list, and wait for my OK. Ask for my logo file instead of drawing it. Do not install or download anything without my approval.
 ```
 
 ## The process, from start to finish
@@ -72,4 +72,4 @@ Generates `/tmp/robo_still.png`. Here (Blender 4.0.2, CPU only) a frame like thi
 
 ## License
 
-MIT. Free projects and courses: https://inema.club
+MIT. Free projects and courses: https://linnoff88-dev.github.io/arckhe-filme-blender-claude

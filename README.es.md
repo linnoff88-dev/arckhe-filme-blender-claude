@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Filme 3D no Blender](guia/assets/banner.jpg)](https://inematds.github.io/filme-blender-claude/guia/es/)
+[![Filme 3D no Blender](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/es/)
 
 ## Qué es
 
@@ -13,12 +13,12 @@ En este kit gratuito, Claude Code escribe el código y Blender lo convierte en p
 - **un atlas de 14 estilos 3D** en 7 familias, cada uno con su receta y un clip hecho con código;
 - **una guía de personajes**: 6 decisiones y 5 recetas.
 
-Tú decides y apruebas; quien opera Blender es Claude. Guía completa: https://inematds.github.io/filme-blender-claude/guia/es/
+Tú decides y apruebas; quien opera Blender es Claude. Guía completa: https://linnoff88-dev.github.io/arckhe-filme-blender-claude/guia/es/
 
 ## Para empezar: pega este pedido en Claude Code
 
 ```text
-Leia o repositório https://github.com/inematds/filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.
 ```
 
 ## El proceso, de principio a fin
@@ -72,4 +72,4 @@ Genera `/tmp/robo_still.png`. Aquí (Blender 4.0.2, solo CPU) un cuadro de estos
 
 ## Licencia
 
-MIT. Proyectos y cursos gratuitos: https://inema.club
+MIT. Proyectos y cursos gratuitos: https://linnoff88-dev.github.io/arckhe-filme-blender-claude

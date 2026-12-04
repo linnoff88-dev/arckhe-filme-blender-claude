@@ -1,6 +1,6 @@
 # Filme 3 — O Salto (narrado, com cara de filmagem real)
 
-**Para quê:** o mais carckhetográfico. Você traz a história; o Claude monta, narra e põe trilha.
+**Para quê:** o mais cinematográfico. Você traz a história; o Claude monta, narra e põe trilha.
 **Tempo típico:** o mais longo dos três. A maior parte é render, não conversa. Comece numa resolução menor.
 
 ```text

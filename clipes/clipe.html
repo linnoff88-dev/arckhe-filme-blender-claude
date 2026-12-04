@@ -1,17 +1,4 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<title>clipe de estilo</title>
-<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
-<script type="importmap">
-{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
-</script>
-</head>
-<body>
-<script type="module">
-// Uma página para todos os estilos: clipe.html?e=01-lowpoly carrega estilos/01-lowpoly.js.
+<!doctype html> <html lang="pt-BR"> <head> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <title>clipe de estilo</title> <style>body,html{margin:0;background:#000;overflow:hidden}canvas{display:block}</style> <script type="importmap"> { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } } </script> </head> <body> <script type="module"> // Uma página para todos os estilos: clipe.html?e=01-lowpoly carrega estilos/01-lowpoly.js.
 // Cada estilo exporta montar(THREE, {cena, camera, renderer, L, A}) e devolve quadro(t) (t em segundos).
 // O tempo vem de fora (render.mjs chama window.render(t)): o clipe sai igual em qualquer máquina.
 // Aberta no navegador sem o render.mjs, toca sozinha em loop.
@@ -36,7 +23,4 @@ if (!navigator.webdriver) {
   const t0 = performance.now();
   const loop = () => { window.render(((performance.now() - t0) / 1000) % window.DURACAO); requestAnimationFrame(loop); };
   loop();
-}
-</script>
-</body>
-</html>
+} </script> </body> </html> 

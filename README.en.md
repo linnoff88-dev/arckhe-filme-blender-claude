@@ -72,4 +72,4 @@ Generates `/tmp/robo_still.png`. Here (Blender 4.0.2, CPU only) a frame like thi
 
 ## License
 
-MIT. Free projects and courses: https://linnoff88-dev.github.io/arckhe-filme-blender-claude
+MIT. Free projects and courses: https://linnoff88-dev.github.io/arckhe-filme-blender-claude/

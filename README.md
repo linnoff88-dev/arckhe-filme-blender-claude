@@ -72,4 +72,4 @@ Gera `/tmp/robo_still.png`. Aqui (Blender 4.0.2, só CPU) um quadro desses sai e
 
 ## Licença
 
-MIT. Projetos e cursos gratuitos: https://linnoff88-dev.github.io/arckhe-filme-blender-claude
+MIT. Projetos e cursos gratuitos: https://linnoff88-dev.github.io/arckhe-filme-blender-claude/
